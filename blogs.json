@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "title": "The Rise of Neo-Noir Cinema",
+    "description": "2026 marks a stylistic shift as directors embrace high-contrast shadows and moral ambiguity. We explore how modern thrillers like 'The Rip' are reviving the 1940s aesthetic for a new generation.",
+    "date": "January 16, 2026",
+    "image": "https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 2,
+    "title": "Breaking the Fourth Wall: Limited Series",
+    "description": "As streaming fatigue sets in, the industry is pivoting toward high-budget limited series. Learn why audiences are choosing contained, 'one-and-done' narratives over multi-season franchises.",
+    "date": "February 10, 2026",
+    "image": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    "id": 3,
+    "title": "Artist Spotlight: The Hyperpop Wave",
+    "description": "Meet the artists redefining the global soundscape. From the maximalist energy of Snow Wife to the digital avatars of Adore, we look at the underground movement taking over the 2026 charts.",
+    "date": "February 25, 2026",
+    "image": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=80"
+  }
+]

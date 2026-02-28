@@ -1,0 +1,17 @@
+[
+  { "id": 1, "name": "Skyfall", "format": "movie", "language": "english", "genre": "action", "quick_pick": "popular" },
+  { "id": 2, "name": "The Crown", "format": "series", "language": "english", "genre": "drama", "quick_pick": "recent" },
+  { "id": 3, "name": "Ezel", "format": "series", "language": "turkish", "genre": "crime", "quick_pick": "turkish islamic" },
+  { "id": 4, "name": "Squid Game", "format": "series", "language": "korean", "genre": "drama", "quick_pick": "popular" },
+  { "id": 5, "name": "The Notebook", "format": "movie", "language": "english", "genre": "romance", "quick_pick": "romantic weekend" },
+  { "id": 6, "name": "Giza", "format": "movie", "language": "amharic", "genre": "drama", "quick_pick": "family night" },
+  { "id": 7, "name": "Pathaan", "format": "movie", "language": "hindi", "genre": "action", "quick_pick": "recent" },
+  { "id": 8, "name": "Chernobyl", "format": "series", "language": "english", "genre": "drama", "quick_pick": "mini series" },
+  { "id": 9, "name": "My Name", "format": "series", "language": "korean", "genre": "crime", "quick_pick": "popular" },
+  { "id": 10, "name": "Love 101", "format": "series", "language": "turkish", "genre": "comedy", "quick_pick": "turkish islamic" },
+  { "id": 11, "name": "The Conjuring", "format": "movie", "language": "english", "genre": "horror", "quick_pick": "recent" },
+  { "id": 12, "name": "Dilwale", "format": "movie", "language": "hindi", "genre": "romance", "quick_pick": "family night" },
+  { "id": 13, "name": "The Empress", "format": "series", "language": "english", "genre": "drama", "quick_pick": "mini series" },
+  { "id": 14, "name": "Lupin", "format": "series", "language": "english", "genre": "crime", "quick_pick": "popular" },
+  { "id": 15, "name": "Titanic", "format": "movie", "language": "english", "genre": "romance", "quick_pick": "romantic weekend" }
+]

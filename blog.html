@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sticky Footer Example</title>
+
+    <style>
+      /* --- Global Reset & Typography --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      body {
+        font-family: sans-serif;
+        color: black;
+        min-height: 100vh;
+      }
+
+      /* --- Main Content Wrapper --- */
+      main {
+        flex: 1;
+      } /* Pushes footer down if content is short */
+
+      /* --- Header Layout --- */
+      .main-header {
+        padding: 1.5rem 5%;
+        background: white;
+        border-bottom: 1px solid black;
+      }
+
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      .nav-and-search {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .desktop-search {
+        padding: 0.5rem;
+        border: 1px solid black;
+        outline: none;
+      }
+      .mobile-search {
+        display: none;
+        margin-top: 1rem;
+      }
+      .mobile-search input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid black;
+        outline: none;
+      }
+
+      /* --- Navigation Menu --- */
+      .nav-menu ul {
+        display: flex;
+        list-style: none;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: black;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: 0.3s;
+      }
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: black;
+        transition: width 0.3s ease;
+      }
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+      .nav-menu a.active {
+        background: black;
+        color: white;
+      }
+
+      /* --- Hamburger Menu Logic --- */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+      .bar {
+        width: 25px;
+        height: 3px;
+        background: black;
+        margin: 3px 0;
+        transition: all 0.3s ease-in-out;
+      }
+      .menu-toggle.open .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+      .menu-toggle.open .bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.open .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      /* --- Responsive Header --- */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: flex;
+        }
+        .desktop-search {
+          display: none;
+        }
+        .mobile-search {
+          display: block;
+        }
+        .nav-menu {
+          display: none;
+          width: 100%;
+          text-align: center;
+          margin-top: 1rem;
+          border-top: 1px solid #eee;
+        }
+        .nav-menu.open {
+          display: block;
+        }
+        .nav-menu ul {
+          flex-direction: column;
+          padding: 1rem 0;
+        }
+        .nav-menu li {
+          margin: 0.5rem 0;
+        }
+      }
+
+      /* Blog Section Scoped Styles */
+.blog-collection-section {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 40px 20px;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.blog-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 60px; /* Space between cards */
+}
+
+/* Base Card Style (Mobile First) */
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eeeeee;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.blog-image-wrapper {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+}
+
+.blog-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.blog-card:hover .blog-image-wrapper img {
+    transform: scale(1.05);
+}
+
+.blog-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.blog-date {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666666;
+    margin-bottom: 12px;
+}
+
+.blog-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 16px 0;
+    line-height: 1.2;
+}
+
+.blog-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #333333;
+    margin-bottom: 24px;
+    /* Limit to 3 lines */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.read-more-btn {
+    display: inline-block;
+    width: fit-content;
+    padding: 12px 28px;
+    background-color: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid #000000;
+    transition: all 0.3s ease;
+}
+
+.read-more-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Tablet and Desktop Layout */
+@media (min-width: 768px) {
+    .blog-card {
+        flex-direction: row;
+        border: none;
+        border-bottom: 1px solid #eeeeee;
+        padding-bottom: 60px;
+        align-items: center;
+    }
+
+    /* Alternating logic */
+    .blog-card:nth-child(even) {
+        flex-direction: row-reverse;
+    }
+
+    .blog-image-wrapper {
+        flex: 1;
+        height: 280px;
+    }
+
+    .blog-content {
+        flex: 1;
+        padding: 0 60px;
+    }
+
+    /* Ensure text aligns correctly when flipped */
+    .blog-card:nth-child(even) .blog-content {
+        padding-left: 0;
+        padding-right: 60px;
+    }
+    
+    .blog-card:nth-child(odd) .blog-content {
+        padding-right: 0;
+        padding-left: 60px;
+    }
+}
+
+      /* --- Footer Styling --- */
+      .main-footer {
+        background: black;
+        color: white;
+        padding: 3rem 5% 1rem;
+        font-family: sans-serif;
+      }
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+      .footer-brand .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .footer-links ul {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+      .footer-links a:hover {
+        opacity: 0.7;
+        text-decoration: underline;
+      }
+      .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid #333;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+      @media (max-width: 768px) {
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="top-row">
+        <div class="logo">LOGO</div>
+        <div class="nav-and-search">
+          <input
+            type="text"
+            id="search-input-desktop"
+            class="desktop-search"
+            placeholder="Search..."
+          />
+          <nav class="nav-menu">
+            <ul>
+              <li><a href="index.html" id="nav-home">Home</a></li>
+              <li><a href="about.html" id="nav-about">About</a></li>
+              <li><a href="blog.html" id="nav-blog">Blog</a></li>
+              <li><a href="archive.html" id="nav-archive">Archive</a></li>
+              <li><a href="contact.html" id="nav-contact">Contact</a></li>
+              <li><a href="test.html" id="nav-test">Test</a></li>
+            </ul>
+          </nav>
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-search">
+        <input type="text" id="search-input-mobile" placeholder="Search..." />
+      </div>
+    </header>
+
+    <main>
+     
+      <section class="blog-collection-section">
+    <div class="blog-container" id="blog-list-container">
+        <div class="blog-loading">Loading latest stories...</div>
+    </div>
+</section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">LOGO</div>
+          <p>Site Name</p>
+        </div>
+        <nav class="footer-links">
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Sitemap</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Site Name. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Header: Set Active Link
+        const page = window.location.pathname.split("/").pop();
+        const links = {
+          "index.html": "nav-home",
+          "about.html": "nav-about",
+          "blog.html": "nav-blog",
+          "archive.html": "nav-archive",
+          "contact.html": "nav-contact",
+          "test.html": "nav-test",
+        };
+        if (links[page])
+          document.getElementById(links[page]).classList.add("active");
+
+        // Header: Mobile Toggle Logic
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+        menuToggle.addEventListener("click", () => {
+          menuToggle.classList.toggle("open");
+          navMenu.classList.toggle("open");
+        });
+
+        // Footer: Dynamic Year
+        const copyright = document.querySelector(".footer-bottom p");
+        if (copyright) {
+          const year = new Date().getFullYear();
+          copyright.innerHTML = `&copy; ${year} Site Name. All rights reserved.`;
+        }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+    const blogContainer = document.getElementById('blog-list-container');
+
+    // Function to render the blog cards
+    const renderBlogs = (blogs) => {
+        if (!blogs || blogs.length === 0) {
+            blogContainer.innerHTML = '<p>No blog posts found.</p>';
+            return;
+        }
+
+        blogContainer.innerHTML = blogs.map(post => `
+            <article class="blog-card">
+                <div class="blog-image-wrapper">
+                    <img src="${post.image}" alt="${post.title}" loading="lazy">
+                </div>
+                <div class="blog-content">
+                    <span class="blog-date">${post.date}</span>
+                    <h2 class="blog-title">${post.title}</h2>
+                    <p class="blog-description">${post.description}</p>
+                    <a href="blogdetail.html?id=${post.id}" class="read-more-btn">Read More</a>
+                </div>
+            </article>
+        `).join('');
+    };
+
+    // Fetch data from blogs.json
+    fetch('blogs.json')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            renderBlogs(data);
+        })
+        .catch(error => {
+            console.error('Error loading blogs:', error);
+            blogContainer.innerHTML = '<p>Unable to load blog posts at this time.</p>';
+        });
+});
+    </script>
+  </body>
+</html>

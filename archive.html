@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Gallery</title>
+
+    <style>
+      /* --- Global Reset & Typography --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      body {
+        font-family: sans-serif;
+        color: black;
+        min-height: 100vh;
+        background: #ffffff;
+      }
+
+      /* --- Main Content Wrapper --- */
+      main {
+        flex: 1;
+        padding: 40px;
+      } /* Pushes footer down if content is short */
+
+      /* --- Header Layout --- */
+      .main-header {
+        padding: 1.5rem 5%;
+        background: white;
+        border-bottom: 1px solid black;
+      }
+
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      .nav-and-search {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .desktop-search {
+        padding: 0.5rem;
+        border: 1px solid black;
+        outline: none;
+      }
+      .mobile-search {
+        display: none;
+        margin-top: 1rem;
+      }
+      .mobile-search input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid black;
+        outline: none;
+      }
+
+      /* --- Navigation Menu --- */
+      .nav-menu ul {
+        display: flex;
+        list-style: none;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: black;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: 0.3s;
+      }
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: black;
+        transition: width 0.3s ease;
+      }
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+      .nav-menu a.active {
+        background: black;
+        color: white;
+      }
+
+      /* --- Hamburger Menu Logic --- */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+      .bar {
+        width: 25px;
+        height: 3px;
+        background: black;
+        margin: 3px 0;
+        transition: all 0.3s ease-in-out;
+      }
+      .menu-toggle.open .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+      .menu-toggle.open .bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.open .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      /* --- Filter & Gallery Styles (Injected) --- */
+      .filter-group {
+        margin-bottom: 20px;
+      }
+      .filter-group h3 {
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        color: #555;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .btn-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-btn {
+        padding: 6px 14px;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        transition: 0.2s;
+      }
+      .filter-btn:hover {
+        border-color: #000;
+      }
+      .filter-btn.active {
+        background: #000;
+        color: #fff;
+        border-color: #000;
+      }
+
+      .grid-container {
+        display: grid;
+        gap: 15px;
+        justify-content: center;
+        grid-template-columns: 1fr;
+      }
+      .card {
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        position: relative;
+        border-radius: 6px;
+        overflow: hidden;
+        background-size: cover;
+        background-position: center;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .card:hover {
+        transform: scale(1.03);
+      }
+
+      .label {
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        padding: 6px;
+        font-size: 0.8rem;
+      }
+      .year-badge {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        border-radius: 4px;
+      }
+      .title-bar {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        text-align: center;
+      }
+
+      .save-btn {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        background: rgba(0, 0, 0, 0.6);
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .save-btn:hover {
+        background: rgba(0, 0, 0, 0.9);
+      }
+
+      #topBtn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: black;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        cursor: pointer;
+        display: none;
+        z-index: 100;
+      }
+
+      /* --- Responsive Queries --- */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: flex;
+        }
+        .desktop-search {
+          display: none;
+        }
+        .mobile-search {
+          display: block;
+        }
+        .nav-menu {
+          display: none;
+          width: 100%;
+          text-align: center;
+          margin-top: 1rem;
+          border-top: 1px solid #eee;
+        }
+        .nav-menu.open {
+          display: block;
+        }
+        .nav-menu ul {
+          flex-direction: column;
+          padding: 1rem 0;
+        }
+        .nav-menu li {
+          margin: 0.5rem 0;
+        }
+      }
+
+      @media (min-width: 600px) {
+        .grid-container {
+          grid-template-columns: repeat(auto-fit, 150px);
+        }
+        .card {
+          width: 150px;
+        }
+      }
+
+      /* --- Footer Styling --- */
+      .main-footer {
+        background: black;
+        color: white;
+        padding: 3rem 5% 1rem;
+        font-family: sans-serif;
+      }
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+      .footer-brand .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .footer-links ul {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+      .footer-links a:hover {
+        opacity: 0.7;
+        text-decoration: underline;
+      }
+      .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid #333;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="top-row">
+        <div class="logo">LOGO</div>
+        <div class="nav-and-search">
+          <input
+            type="text"
+            id="search-input-desktop"
+            class="desktop-search"
+            placeholder="Search..."
+          />
+          <nav class="nav-menu">
+            <ul>
+              <li><a href="index.html" id="nav-home">Home</a></li>
+              <li><a href="about.html" id="nav-about">About</a></li>
+              <li><a href="blog.html" id="nav-blog">Blog</a></li>
+              <li><a href="archive.html" id="nav-archive">Archive</a></li>
+              <li><a href="contact.html" id="nav-contact">Contact</a></li>
+              <li><a href="test.html" id="nav-test">Test</a></li>
+            </ul>
+          </nav>
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-search">
+        <input type="text" id="search-input-mobile" placeholder="Search..." />
+      </div>
+    </header>
+
+    <main>
+      <div class="filter-group" id="format-filters">
+        <h3>Format</h3>
+        <div class="btn-row">
+          <button class="filter-btn active" data-type="format" data-val="all">
+            All
+          </button>
+        </div>
+      </div>
+      <div class="filter-group" id="language-filters">
+        <h3>Language</h3>
+        <div class="btn-row">
+          <button class="filter-btn active" data-type="language" data-val="all">
+            All
+          </button>
+        </div>
+      </div>
+      <div class="filter-group" id="genre-filters">
+        <h3>Genre</h3>
+        <div class="btn-row">
+          <button class="filter-btn active" data-type="genre" data-val="all">
+            All
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-group" id="quick-pick-section">
+        <h3>Quick Picks</h3>
+        <div class="btn-row" id="quick-pick-row"></div>
+      </div>
+
+      <div class="grid-container" id="movie-gallery"></div>
+      <button id="topBtn">↑</button>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">LOGO</div>
+          <p>Site Name</p>
+        </div>
+        <nav class="footer-links">
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Sitemap</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Site Name. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- Layout Logic ---
+        const page = window.location.pathname.split("/").pop();
+        const links = {
+          "index.html": "nav-home",
+          "about.html": "nav-about",
+          "blog.html": "nav-blog",
+          "archive.html": "nav-archive",
+          "contact.html": "nav-contact",
+          "test.html": "nav-test",
+        };
+        if (links[page])
+          document.getElementById(links[page]).classList.add("active");
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+        menuToggle.addEventListener("click", () => {
+          menuToggle.classList.toggle("open");
+          navMenu.classList.toggle("open");
+        });
+
+        const copyright = document.querySelector(".footer-bottom p");
+        if (copyright) {
+          copyright.innerHTML = `&copy; ${new Date().getFullYear()} Site Name. All rights reserved.`;
+        }
+
+        // --- Movie Gallery Logic ---
+        let allMovies = [];
+
+        async function loadMovies() {
+          try {
+            const response = await fetch("movies.json");
+            allMovies = await response.json();
+            populateFilters();
+            initQuickPicks();
+            renderGallery(allMovies);
+          } catch (e) {
+            console.error("Error loading movies:", e);
+          }
+        }
+
+        function populateFilters() {
+          const categories = {
+            format: new Set(),
+            language: new Set(),
+            genre: new Set(),
+          };
+          allMovies.forEach((m) => {
+            categories.format.add(m.format);
+            m.language.forEach((l) => categories.language.add(l));
+            m.genre.forEach((g) => categories.genre.add(g));
+          });
+
+          Object.keys(categories).forEach((cat) => {
+            const container = document.querySelector(
+              `#${cat}-filters .btn-row`,
+            );
+            categories[cat].forEach((val) => {
+              const btn = document.createElement("button");
+              btn.className = "filter-btn";
+              btn.textContent = val.charAt(0).toUpperCase() + val.slice(1);
+              btn.dataset.type = cat;
+              btn.dataset.val = val;
+              btn.addEventListener("click", (e) => {
+                btn.parentElement
+                  .querySelectorAll(".filter-btn")
+                  .forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                applyFilters();
+              });
+              container.appendChild(btn);
+            });
+          });
+
+          // Add click listener to the static "All" buttons too
+          document
+            .querySelectorAll('.filter-btn[data-val="all"]')
+            .forEach((btn) => {
+              btn.addEventListener("click", (e) => {
+                btn.parentElement
+                  .querySelectorAll(".filter-btn")
+                  .forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                applyFilters();
+              });
+            });
+        }
+
+        function initQuickPicks() {
+          const row = document.getElementById("quick-pick-row");
+          const qps = new Set();
+          allMovies.forEach((m) => m.quick_pick.forEach((q) => qps.add(q)));
+          qps.forEach((val) => {
+            const btn = document.createElement("button");
+            btn.className = "filter-btn";
+            btn.innerHTML = `🎁 ${val.charAt(0).toUpperCase() + val.slice(1)}`;
+            btn.onclick = () => {
+              window.location.href = `quick-pick-results.html?pick=${encodeURIComponent(val)}`;
+            };
+            row.appendChild(btn);
+          });
+        }
+
+        function applyFilters() {
+          const fFormat = document.querySelector("#format-filters .active")
+            .dataset.val;
+          const fLang = document.querySelector("#language-filters .active")
+            .dataset.val;
+          const fGenre = document.querySelector("#genre-filters .active")
+            .dataset.val;
+
+          const filtered = allMovies.filter((m) => {
+            return (
+              (fFormat === "all" || m.format === fFormat) &&
+              (fLang === "all" || m.language.includes(fLang)) &&
+              (fGenre === "all" || m.genre.includes(fGenre))
+            );
+          });
+          renderGallery(filtered);
+        }
+
+        function renderGallery(movies) {
+          const container = document.getElementById("movie-gallery");
+          container.innerHTML = "";
+          movies.forEach((movie) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.style.backgroundImage = `url('${movie.image}')`;
+            card.onclick = () =>
+              (window.location.href = `movie-detail.html?id=${movie.id}`);
+
+            const saveBtn = document.createElement("button");
+            saveBtn.className = "save-btn";
+            saveBtn.innerHTML = "⬇";
+            saveBtn.onclick = (e) => {
+              e.stopPropagation();
+              const link = document.createElement("a");
+              link.href = movie.image;
+              link.download = movie.title + ".jpg";
+              link.click();
+            };
+
+            card.innerHTML = `<div class="label year-badge">${movie.year}</div><div class="label title-bar">${movie.title}</div>`;
+            card.appendChild(saveBtn);
+            container.appendChild(card);
+          });
+        }
+
+        loadMovies();
+
+        // --- Back to Top Logic ---
+        const topBtn = document.getElementById("topBtn");
+        window.onscroll = () => {
+          topBtn.style.display = window.scrollY > 400 ? "block" : "none";
+        };
+        topBtn.onclick = () => {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+    </script>
+  </body>
+</html>

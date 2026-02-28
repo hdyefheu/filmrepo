@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sticky Footer Example</title>
+
+    <style>
+      /* --- Global Reset & Typography --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      body {
+        font-family: sans-serif;
+        color: black;
+        min-height: 100vh;
+      }
+
+      /* --- Main Content Wrapper --- */
+      main {
+        flex: 1;
+      } /* Pushes footer down if content is short */
+
+      /* --- Header Layout --- */
+      .main-header {
+        padding: 1.5rem 5%;
+        background: white;
+        border-bottom: 1px solid black;
+      }
+
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      .nav-and-search {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .desktop-search {
+        padding: 0.5rem;
+        border: 1px solid black;
+        outline: none;
+      }
+      .mobile-search {
+        display: none;
+        margin-top: 1rem;
+      }
+      .mobile-search input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid black;
+        outline: none;
+      }
+
+      /* --- Navigation Menu --- */
+      .nav-menu ul {
+        display: flex;
+        list-style: none;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: black;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: 0.3s;
+      }
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: black;
+        transition: width 0.3s ease;
+      }
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+      .nav-menu a.active {
+        background: black;
+        color: white;
+      }
+
+      /* --- Hamburger Menu Logic --- */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+      .bar {
+        width: 25px;
+        height: 3px;
+        background: black;
+        margin: 3px 0;
+        transition: all 0.3s ease-in-out;
+      }
+      .menu-toggle.open .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+      .menu-toggle.open .bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.open .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      /* --- Responsive Header --- */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: flex;
+        }
+        .desktop-search {
+          display: none;
+        }
+        .mobile-search {
+          display: block;
+        }
+        .nav-menu {
+          display: none;
+          width: 100%;
+          text-align: center;
+          margin-top: 1rem;
+          border-top: 1px solid #eee;
+        }
+        .nav-menu.open {
+          display: block;
+        }
+        .nav-menu ul {
+          flex-direction: column;
+          padding: 1rem 0;
+        }
+        .nav-menu li {
+          margin: 0.5rem 0;
+        }
+      }
+
+      /* Blog Detail Scoped Styles */
+.blog-detail-section {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 60px 20px;
+    background-color: #ffffff;
+    color: #000000;
+    line-height: 1.8;
+}
+
+.detail-container {
+    max-width: 800px; /* Narrower for better readability */
+    margin: 0 auto;
+}
+
+/* Header Styles */
+.detail-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    text-decoration: none;
+    color: #666666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: #000000;
+}
+
+.detail-date {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    color: #888888;
+    margin-bottom: 10px;
+}
+
+.detail-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0;
+}
+
+/* Image Styles */
+.detail-featured-image {
+    width: 100%;
+    margin-bottom: 40px;
+}
+
+.detail-featured-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Typography & Content */
+.detail-content {
+    font-size: 1.15rem;
+    color: #1a1a1a;
+}
+
+.lead-text {
+    font-size: 1.4rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    color: #000000;
+}
+
+.detail-content h3 {
+    font-size: 1.8rem;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.detail-content p {
+    margin-bottom: 25px;
+}
+
+blockquote {
+    border-left: 4px solid #000000;
+    margin: 40px 0;
+    padding: 10px 30px;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: #444444;
+}
+
+/* Footer Styles */
+.detail-footer {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid #eeeeee;
+    text-align: center;
+}
+
+.share-btn {
+    padding: 12px 30px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.share-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .detail-title {
+        font-size: 1.8rem;
+    }
+    
+    .lead-text {
+        font-size: 1.2rem;
+    }
+    
+    .blog-detail-section {
+        padding: 40px 15px;
+    }
+}
+
+      /* --- Footer Styling --- */
+      .main-footer {
+        background: black;
+        color: white;
+        padding: 3rem 5% 1rem;
+        font-family: sans-serif;
+      }
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+      .footer-brand .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .footer-links ul {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+      .footer-links a:hover {
+        opacity: 0.7;
+        text-decoration: underline;
+      }
+      .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid #333;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+      @media (max-width: 768px) {
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="top-row">
+        <div class="logo">LOGO</div>
+        <div class="nav-and-search">
+          <input
+            type="text"
+            id="search-input-desktop"
+            class="desktop-search"
+            placeholder="Search..."
+          />
+          <nav class="nav-menu">
+            <ul>
+              <li><a href="index.html" id="nav-home">Home</a></li>
+              <li><a href="about.html" id="nav-about">About</a></li>
+              <li><a href="blog.html" id="nav-blog">Blog</a></li>
+              <li><a href="archive.html" id="nav-archive">Archive</a></li>
+              <li><a href="contact.html" id="nav-contact">Contact</a></li>
+              <li><a href="test.html" id="nav-test">Test</a></li>
+            </ul>
+          </nav>
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-search">
+        <input type="text" id="search-input-mobile" placeholder="Search..." />
+      </div>
+    </header>
+
+    <main>
+     
+      <section class="blog-detail-section">
+    <div class="detail-container">
+        <header class="detail-header">
+            <a href="bloglist.html" class="back-link">← Back to Blog</a>
+            <span class="detail-date">October 12, 2025</span>
+            <h1 class="detail-title">The Art of Minimalist Living</h1>
+        </header>
+
+        <div class="detail-featured-image">
+            <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=1200&q=80" alt="Minimalist room">
+        </div>
+
+        <article class="detail-content">
+            <p class="lead-text">
+                Discover how stripping away the excess can lead to a more focused and fulfilling creative life. 
+                We explore the intersection of interior design and mental clarity in the modern age.
+            </p>
+            
+            <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam at porttitor sem. 
+                Aliquam erat volutpat. Donec eu sem nisl. Nullam magna enim, elementum ac convallis ut, 
+                egestas vitae tellus. Sed demo art architecture and design are more than just aesthetics; 
+                they are a lifestyle choice that dictates how we interact with our environment.
+            </p>
+
+            <h3>The Philosophy of Less</h3>
+            <p>
+                In a world of constant digital noise, the home becomes a sanctuary. Minimalist living 
+                isn't about having nothing; it's about ensuring everything you own has a purpose or 
+                brings you genuine joy. This approach reduces cognitive load and allows for deeper 
+                focus on creative pursuits.
+            </p>
+
+            <blockquote>
+                "Simplicity is the ultimate sophistication." — Leonardo da Vinci
+            </blockquote>
+
+            <p>
+                As we look toward the future, the trend of intentional living continues to grow. 
+                Whether it's through sustainable materials or open-plan layouts, the goal remains 
+                the same: clarity.
+            </p>
+        </article>
+
+        <footer class="detail-footer">
+            <button class="share-btn">Share Article</button>
+        </footer>
+    </div>
+</section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">LOGO</div>
+          <p>Site Name</p>
+        </div>
+        <nav class="footer-links">
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Sitemap</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Site Name. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Header: Set Active Link
+        const page = window.location.pathname.split("/").pop();
+        const links = {
+          "index.html": "nav-home",
+          "about.html": "nav-about",
+          "blog.html": "nav-blog",
+          "archive.html": "nav-archive",
+          "contact.html": "nav-contact",
+          "test.html": "nav-test",
+        };
+        if (links[page])
+          document.getElementById(links[page]).classList.add("active");
+
+        // Header: Mobile Toggle Logic
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+        menuToggle.addEventListener("click", () => {
+          menuToggle.classList.toggle("open");
+          navMenu.classList.toggle("open");
+        });
+
+        // Footer: Dynamic Year
+        const copyright = document.querySelector(".footer-bottom p");
+        if (copyright) {
+          const year = new Date().getFullYear();
+          copyright.innerHTML = `&copy; ${year} Site Name. All rights reserved.`;
+        }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+    // 1. Get the ID from the URL (e.g., blogdetail.html?id=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    const postId = urlParams.get('id');
+
+    if (postId) {
+        fetch('blogs.json')
+            .then(response => response.json())
+            .then(blogs => {
+                const post = blogs.find(p => p.id == postId);
+                if (post) {
+                    // Update the DOM with real data
+                    document.querySelector('.detail-title').innerText = post.title;
+                    document.querySelector('.detail-date').innerText = post.date;
+                    document.querySelector('.detail-featured-image img').src = post.image;
+                    document.querySelector('.lead-text').innerText = post.description;
+                    // In a real app, you'd load the full body content here
+                }
+            })
+            .catch(err => console.error("Error loading post content:", err));
+    }
+});
+    </script>
+  </body>
+</html>

@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sticky Footer Example</title>
+
+    <style>
+      /* --- Global Reset & Typography --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      body {
+        font-family: sans-serif;
+        color: black;
+        min-height: 100vh;
+      }
+
+      /* --- Main Content Wrapper --- */
+      main {
+        flex: 1;
+      } /* Pushes footer down if content is short */
+
+      /* --- Header Layout --- */
+      .main-header {
+        padding: 1.5rem 5%;
+        background: white;
+        border-bottom: 1px solid black;
+      }
+
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      .nav-and-search {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .desktop-search {
+        padding: 0.5rem;
+        border: 1px solid black;
+        outline: none;
+      }
+      .mobile-search {
+        display: none;
+        margin-top: 1rem;
+      }
+      .mobile-search input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid black;
+        outline: none;
+      }
+
+      /* --- Navigation Menu --- */
+      .nav-menu ul {
+        display: flex;
+        list-style: none;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: black;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: 0.3s;
+      }
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: black;
+        transition: width 0.3s ease;
+      }
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+      .nav-menu a.active {
+        background: black;
+        color: white;
+      }
+
+      /* --- Hamburger Menu Logic --- */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+      .bar {
+        width: 25px;
+        height: 3px;
+        background: black;
+        margin: 3px 0;
+        transition: all 0.3s ease-in-out;
+      }
+      .menu-toggle.open .bar:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+      }
+      .menu-toggle.open .bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.open .bar:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+      }
+
+      /* --- Responsive Header --- */
+      @media (max-width: 768px) {
+        .menu-toggle {
+          display: flex;
+        }
+        .desktop-search {
+          display: none;
+        }
+        .mobile-search {
+          display: block;
+        }
+        .nav-menu {
+          display: none;
+          width: 100%;
+          text-align: center;
+          margin-top: 1rem;
+          border-top: 1px solid #eee;
+        }
+        .nav-menu.open {
+          display: block;
+        }
+        .nav-menu ul {
+          flex-direction: column;
+          padding: 1rem 0;
+        }
+        .nav-menu li {
+          margin: 0.5rem 0;
+        }
+      }
+
+      /* Contact Section Scoped Styles */
+.contact-section {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 80px 20px;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-header {
+    margin-bottom: 60px;
+}
+
+.contact-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.contact-header p {
+    font-size: 1.1rem;
+    color: #666666;
+    max-width: 600px;
+}
+
+/* Grid Layout */
+.contact-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+}
+
+/* Info Side */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.info-item h3 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: #888888;
+}
+
+.info-item p, .social-links a {
+    font-size: 1.2rem;
+    color: #000000;
+    text-decoration: none;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links a:hover {
+    text-decoration: underline;
+}
+
+/* Form Side */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.form-group input, 
+.form-group textarea {
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid #dddddd;
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-bottom-color: #000000;
+}
+
+/* Submit Button (Consistent with Read More) */
+.submit-btn {
+    padding: 15px 40px;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.form-status {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+/* Desktop Logic */
+@media (min-width: 768px) {
+    .contact-grid {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .contact-info {
+        flex: 1;
+    }
+
+    .contact-form-wrapper {
+        flex: 1.5;
+    }
+}
+
+      /* --- Footer Styling --- */
+      .main-footer {
+        background: black;
+        color: white;
+        padding: 3rem 5% 1rem;
+        font-family: sans-serif;
+      }
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+      .footer-brand .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .footer-links ul {
+        list-style: none;
+      }
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+      .footer-links a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+      }
+      .footer-links a:hover {
+        opacity: 0.7;
+        text-decoration: underline;
+      }
+      .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid #333;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+      @media (max-width: 768px) {
+        .footer-content {
+          flex-direction: column;
+          text-align: center;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="top-row">
+        <div class="logo">LOGO</div>
+        <div class="nav-and-search">
+          <input
+            type="text"
+            id="search-input-desktop"
+            class="desktop-search"
+            placeholder="Search..."
+          />
+          <nav class="nav-menu">
+            <ul>
+              <li><a href="index.html" id="nav-home">Home</a></li>
+              <li><a href="about.html" id="nav-about">About</a></li>
+              <li><a href="blog.html" id="nav-blog">Blog</a></li>
+              <li><a href="archive.html" id="nav-archive">Archive</a></li>
+              <li><a href="contact.html" id="nav-contact">Contact</a></li>
+              <li><a href="test.html" id="nav-test">Test</a></li>
+            </ul>
+          </nav>
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-search">
+        <input type="text" id="search-input-mobile" placeholder="Search..." />
+      </div>
+    </header>
+
+    <main>
+      <section class="contact-section">
+        <div class="contact-container">
+          <div class="contact-header">
+            <h1>Get In Touch</h1>
+            <p>
+              Have a project in mind or just want to say hello? We'd love to
+              hear from you.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="info-item">
+                <h3>Email</h3>
+                <p>hello@minimalistblog.com</p>
+              </div>
+              <div class="info-item">
+                <h3>Studio</h3>
+                <p>123 Design Avenue<br />New York, NY 10001</p>
+              </div>
+              <div class="info-item">
+                <h3>Social</h3>
+                <div class="social-links">
+                  <a href="#">Instagram</a>
+                  <a href="#">Twitter</a>
+                  <a href="#">LinkedIn</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+              <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                  <label for="name">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="email">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="email@example.com"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="subject">Subject</label>
+                  <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="What is this regarding?"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="message">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Your message..."
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+                <div id="form-status" class="form-status"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">LOGO</div>
+          <p>Site Name</p>
+        </div>
+        <nav class="footer-links">
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Sitemap</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Site Name. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Header: Set Active Link
+        const page = window.location.pathname.split("/").pop();
+        const links = {
+          "index.html": "nav-home",
+          "about.html": "nav-about",
+          "blog.html": "nav-blog",
+          "archive.html": "nav-archive",
+          "contact.html": "nav-contact",
+          "test.html": "nav-test",
+        };
+        if (links[page])
+          document.getElementById(links[page]).classList.add("active");
+
+        // Header: Mobile Toggle Logic
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+        menuToggle.addEventListener("click", () => {
+          menuToggle.classList.toggle("open");
+          navMenu.classList.toggle("open");
+        });
+
+        // Footer: Dynamic Year
+        const copyright = document.querySelector(".footer-bottom p");
+        if (copyright) {
+          const year = new Date().getFullYear();
+          copyright.innerHTML = `&copy; ${year} Site Name. All rights reserved.`;
+        }
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+    const contactForm = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simulate a form submission
+            const btn = contactForm.querySelector('.submit-btn');
+            const originalText = btn.innerText;
+            
+            btn.innerText = 'Sending...';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                // Success State
+                formStatus.innerText = 'Thank you! Your message has been sent successfully.';
+                formStatus.style.color = 'green';
+                
+                // Reset Form
+                contactForm.reset();
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+                btn.disabled = false;
+                
+                // Clear status after 5 seconds
+                setTimeout(() => {
+                    formStatus.innerText = '';
+                }, 5000);
+            }, 1500);
+        });
+    }
+});
+    </script>
+  </body>
+</html>

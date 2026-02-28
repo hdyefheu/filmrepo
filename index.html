@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Entertainment Archive</title>
+
+    <style>
+      /* --- YOUR ORIGINAL GLOBAL RESET & TYPOGRAPHY --- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      body {
+        font-family: sans-serif;
+        color: black;
+        min-height: 100vh;
+      }
+
+      /* --- YOUR ORIGINAL HEADER STYLE --- */
+      main {
+        flex: 1;
+      }
+      .main-header {
+        padding: 1.5rem 5%;
+        background: white;
+        border-bottom: 1px solid black;
+      }
+      .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+      .nav-and-search {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .desktop-search {
+        padding: 0.5rem;
+        border: 1px solid black;
+        outline: none;
+      }
+      .mobile-search {
+        display: none;
+        margin-top: 1rem;
+      }
+      .mobile-search input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid black;
+        outline: none;
+      }
+      .nav-menu ul {
+        display: flex;
+        list-style: none;
+      }
+      .nav-menu a {
+        text-decoration: none;
+        color: black;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: 0.3s;
+      }
+      .nav-menu a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: 0;
+        left: 0;
+        background-color: black;
+        transition: width 0.3s ease;
+      }
+      .nav-menu a:hover::after {
+        width: 100%;
+      }
+      .nav-menu a.active {
+        background: black;
+        color: white;
+      }
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 5px;
+      }
+      .bar {
+        width: 25px;
+        height: 3px;
+        background: black;
+        margin: 3px 0;
+        transition: all 0.3s ease-in-out;
+      }
+      @media (max-width: 768px) {
+        .menu-toggle { display: flex; }
+        .desktop-search { display: none; }
+        .mobile-search { display: block; }
+        .nav-menu { display: none; width: 100%; text-align: center; margin-top: 1rem; border-top: 1px solid #eee; }
+        .nav-menu.open { display: block; }
+        .nav-menu ul { flex-direction: column; padding: 1rem 0; }
+        .nav-menu li { margin: 0.5rem 0; }
+      }
+
+      /* --- COMPONENT STYLES (Added to make the content visible) --- */
+      .home-hero { padding: 80px 20px; text-align: center; border-bottom: 1px solid #eee; }
+      .home-headline { font-size: clamp(1.8rem, 5vw, 3rem); font-weight: 800; margin-bottom: 20px; }
+      .home-hero-actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+      .btn-primary, .btn-secondary { padding: 12px 25px; text-decoration: none; font-weight: 600; border: 1px solid black; }
+      .btn-primary { background: black; color: white; }
+
+      .section-header { padding: 40px 5% 20px; display: flex; justify-content: space-between; align-items: center; }
+      
+      /* Horizontal Scroll Row */
+      .featured-scroll-container { display: flex; gap: 20px; overflow-x: auto; padding: 0 5% 20px; scrollbar-width: none; }
+      
+      /* Grid Section */
+      .latest-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; padding: 0 5% 40px; }
+
+      /* Individual Movie Card styling */
+      .movie-card-sm { text-decoration: none; color: black; min-width: 160px; position: relative; }
+      .card-img-container { width: 100%; aspect-ratio: 2/3; overflow: hidden; border: 1px solid #eee; background: #f9f9f9; }
+      .card-img-container img { width: 100%; height: 100%; object-fit: cover; }
+      .year-overlay { position: absolute; top: 8px; right: 8px; background: black; color: white; padding: 2px 6px; font-size: 0.7rem; }
+
+      /* Blog Cards */
+      .blog-preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 5% 60px; }
+      .home-blog-card { border: 1px solid #eee; }
+      .blog-preview-img { width: 100%; height: 200px; overflow: hidden; }
+      .blog-preview-img img { width: 100%; height: 100%; object-fit: cover; }
+      .blog-preview-body { padding: 20px; }
+      .cat-btn { display: inline-block; margin-top: 15px; padding: 8px 15px; border: 1px solid black; text-decoration: none; color: black; }
+
+      /* --- YOUR ORIGINAL FOOTER STYLE --- */
+      .main-footer {
+        background: black;
+        color: white;
+        padding: 3rem 5% 1rem;
+      }
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 2rem;
+      }
+      .footer-brand .logo {
+        font-weight: bold;
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .footer-links ul { list-style: none; }
+      .footer-links li { margin-bottom: 0.5rem; }
+      .footer-links a { color: white; text-decoration: none; }
+      .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 1rem;
+        border-top: 1px solid #333;
+        text-align: center;
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="top-row">
+        <div class="logo">LOGO</div>
+        <div class="nav-and-search">
+          <input type="text" id="search-input-desktop" class="desktop-search" placeholder="Search..." />
+          <nav class="nav-menu">
+            <ul>
+              <li><a href="index.html" id="nav-home">Home</a></li>
+              <li><a href="about.html" id="nav-about">About</a></li>
+              <li><a href="blog.html" id="nav-blog">Blog</a></li>
+              <li><a href="archive.html" id="nav-archive">Archive</a></li>
+              <li><a href="contact.html" id="nav-contact">Contact</a></li>
+              <li><a href="test.html" id="nav-test">Test</a></li>
+            </ul>
+          </nav>
+          <button class="menu-toggle" aria-label="Toggle menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-search">
+        <input type="text" id="search-input-mobile" placeholder="Search..." />
+      </div>
+    </header>
+
+    <main class="home-main-component">
+      <section class="home-hero">
+          <h1 class="home-headline">Discover Movies, Series, and Entertainment Archives</h1>
+          <p class="home-subtitle">A curated collection of cinematic history and modern masterpieces.</p>
+          <div class="home-hero-actions">
+              <a href="archive.html" class="btn-primary">Browse Archive</a>
+              <a href="#latest-additions" class="btn-secondary">Latest Releases</a>
+          </div>
+      </section>
+
+      <section class="home-featured">
+          <div class="section-header"><h2>Featured Recommendations</h2></div>
+          <div class="featured-scroll-container" id="featured-movies-row">
+              <p>Loading featured...</p>
+          </div>
+      </section>
+
+      <section class="home-latest" id="latest-additions">
+          <div class="section-header"><h2>Latest Additions</h2></div>
+          <div class="latest-grid" id="latest-movies-grid"></div>
+      </section>
+
+      <section class="home-blog-preview">
+          <div class="section-header"><h2>From the Journal</h2></div>
+          <div class="blog-preview-grid" id="home-blog-container"></div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <div class="logo">LOGO</div>
+          <p>Site Name</p>
+        </div>
+        <nav class="footer-links">
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Sitemap</a></li>
+            <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Site Name. All rights reserved.</p></div>
+    </footer>
+
+    <script>
+      // YOUR ORIGINAL HEADER/FOOTER LOGIC
+      document.addEventListener("DOMContentLoaded", () => {
+        const page = window.location.pathname.split("/").pop();
+        const links = {
+          "index.html": "nav-home",
+          "about.html": "nav-about",
+          "blog.html": "nav-blog",
+          "archive.html": "nav-archive",
+          "contact.html": "nav-contact",
+          "test.html": "nav-test",
+        };
+        if (links[page]) {
+          const activeLink = document.getElementById(links[page]);
+          if(activeLink) activeLink.classList.add("active");
+        }
+
+        const menuToggle = document.querySelector(".menu-toggle");
+        const navMenu = document.querySelector(".nav-menu");
+        menuToggle.addEventListener("click", () => {
+          menuToggle.classList.toggle("open");
+          navMenu.classList.toggle("open");
+        });
+      });
+
+      // DATA FETCHING LOGIC (Using your blog data structure)
+      document.addEventListener('DOMContentLoaded', () => {
+        // Fetch Movies
+        fetch('movies.json')
+          .then(res => res.json())
+          .then(data => {
+            renderMovies(data.slice(0, 6), 'featured-movies-row');
+            renderMovies(data.slice(0, 8), 'latest-movies-grid');
+          })
+          .catch(err => console.error("Verify movies.json exists", err));
+
+        // Fetch Blogs
+        fetch('blogs.json')
+          .then(res => res.json())
+          .then(data => renderBlogs(data))
+          .catch(err => console.error("Verify blogs.json exists", err));
+
+        function renderMovies(movies, containerId) {
+          const container = document.getElementById(containerId);
+          if(!container) return;
+          container.innerHTML = movies.map(m => `
+            <a href="moviedetail.html?id=${m.id}" class="movie-card-sm">
+                <span class="year-overlay">${m.year}</span>
+                <div class="card-img-container"><img src="${m.image}" alt="${m.title}"></div>
+                <p style="font-weight:bold; margin-top:8px; font-size:0.9rem;">${m.title}</p>
+            </a>
+          `).join('');
+        }
+
+        function renderBlogs(blogs) {
+          const container = document.getElementById('home-blog-container');
+          if(!container) return;
+          container.innerHTML = blogs.map(b => `
+            <article class="home-blog-card">
+                <div class="blog-preview-img"><img src="${b.image}" alt="${b.title}"></div>
+                <div class="blog-preview-body">
+                    <span style="font-size:0.8rem; color:#666">${b.date}</span>
+                    <h3 style="margin:10px 0">${b.title}</h3>
+                    <p style="font-size:0.9rem; color:#444; line-height:1.4;">${b.description.substring(0, 80)}...</p>
+                    <a href="blogdetail.html?id=${b.id}" class="cat-btn">Read Article</a>
+                </div>
+            </article>
+          `).join('');
+        }
+      });
+    </script>
+  </body>
+</html>
